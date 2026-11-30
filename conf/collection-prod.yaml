@@ -1,0 +1,38 @@
+domain: advancebizq.com
+env: prod
+revision: 2026-11-26
+defaults:
+  qps_limit: 300
+  timeout_ms: 2500
+  retry: 2
+  echo_suppress_db: -18
+vendors:
+  - name: voice-a
+    endpoint: https://voice-a.advancebizq.com/gw/v2
+    account: adv_bizq_voice_01
+    secret: int_3c7a91e04d5b28f6a0c14e9d7b32f508
+    weight: 50
+  - name: voice-b
+    endpoint: https://voice-b.advancebizq.com/gw/v2
+    account: adv_bizq_voice_02
+    secret: int_7d10b4c6a8e2539fb17d0c48e6a95f23
+    weight: 30
+  - name: sms-a
+    endpoint: https://sms.advancebizq.com/api/send
+    account: adv_bizq_sms_01
+    secret: int_a60f2b83d1c74e5908fb3a6d2c17e49b
+    weight: 20
+cidr_allow:
+  - 203.0.113.0/28
+  - 198.51.100.64/27
+agents:
+  - staff_no: ADV-30112
+    name: 王芳
+    ext: 8101
+    mobile: 13611789425
+    settle_card: 6228480123456789
+  - staff_no: ADV-30247
+    name: 刘洋
+    ext: 8122
+    mobile: 15821763904
+    settle_card: 6222021987654321
